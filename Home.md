@@ -1,4 +1,33 @@
+# Welcome!
+
 Welcome to the SASM lang wiki!
+
+# Building and installation
+
+You can find prebuilt binaries on the [Releases](https://github.com/br0kenpixel/sasm/releases) page.
+
+To build the interpreter, you'll need:
+1. The [Rust](https://www.rust-lang.org/learn/get-started) toolchain.
+
+The build should not take longer than 10-15 seconds. As of now, the interpreter crate has 2 dependencies (~14 in total incl. subdeps).
+
+## Building
+Use [Cargo](https://doc.rust-lang.org/cargo/) to build the interpreter:
+```sh
+$ cargo build --release
+```
+
+__Note:__ Use `--release` to enable optimizations. If you're just playing around with the code, you can omit it.
+
+# Usage & Instructions
+
+## Scripting
+To run a script, you can specify a path to it as a command-line argument:
+```sh
+$ sasm-interpreter my-script.sasm
+```
+
+Script files use the `.sasm` extension. This is __not__ required however.
 
 ## Instructions
 
