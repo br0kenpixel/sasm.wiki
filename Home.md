@@ -27,7 +27,7 @@ To run a script, you can specify a path to it as a command-line argument:
 $ sasm-interpreter my-script.sasm
 ```
 
-Script files use the `.sasm` extension. This is __not__ required however.
+Script files use the `.sasm` extension. This is __not__ required, however.
 
 ## Instructions
 
@@ -89,7 +89,7 @@ DMP x
 ```
 
 ### ADD
-Adds a value to a variable. The first argument is the destination variable and the second argument is the value to be added. The source value can be a variable or a literal. If the source value is a variable, it's value is added to the destination variable.
+Adds a value to a variable. The first argument is the destination variable and the second argument is the value to be added. The source value can be a variable or a literal. If the source value is a variable, its value is added to the destination variable.
 
 ```
 VAR x
@@ -103,7 +103,7 @@ DMP x
 ```
 
 ### SUB
-Subtracts a value from a variable. The first argument is the destination variable and the second argument is the value to be subtracted. The source value can be a variable or a literal. If the source value is a variable, it's value is subtracted from the destination variable.
+Subtracts a value from a variable. The first argument is the destination variable and the second argument is the value to be subtracted. The source value can be a variable or a literal. If the source value is a variable, its value is subtracted from the destination variable.
 
 ```
 VAR x
@@ -171,7 +171,7 @@ CMP x,y
 ```
 
 ### JNE
-Jumps to the specified line offset if the last comparison was not equal. The offset must be relative to the current line. If the offset is negative, it jumps backwards. If the offset is positive, it jumps forwards.
+Jumps to the specified line offset if the last comparison was not equal. The offset must be relative to the current line. If the offset is negative, it jumps backward. If the offset is positive, it jumps forward.
 
 ```
 VAR x
@@ -188,7 +188,7 @@ DMP "They are not equal"
 ```
 
 ### JEQ
-Jumps to the specified line offset if the last comparison was equal. The offset must be relative to the current line. If the offset is negative, it jumps backwards. If the offset is positive, it jumps forwards.
+Jumps to the specified line offset if the last comparison was equal. The offset must be relative to the current line. If the offset is negative, it jumps backward. If the offset is positive, it jumps forward.
 
 ```
 VAR x
@@ -205,7 +205,7 @@ DMP "They are equal"
 ```
 
 ### JMP
-Jumps to the specified line offset. The offset must be relative to the current line. If the offset is negative, it jumps backwards. If the offset is positive, it jumps forwards.
+Jumps to the specified line offset. The offset must be relative to the current line. If the offset is negative, it jumps backward. If the offset is positive, it jumps forward.
 
 ```
 DMP 1
@@ -215,6 +215,22 @@ DMP 3
 DMP 4
 ```
 This will print `1`, `2`, `4`.
+
+### RNV
+Reads a number from the standard input. Requires an identifier as an argument, which defines where the value should be stored. The specified variable does not need to exist, it'll be created if necessary.
+
+```
+RNV num
+DMP num
+```
+
+### RSV
+Reads a line from the standard input. Requires an identifier as an argument, which defines where the value should be stored. The specified variable does not need to exist, it'll be created if necessary.
+
+```
+RSV text
+DMP text
+```
 
 ### DIE
 Exits the program with a status code. If no status code is provided, it defaults to 0.
