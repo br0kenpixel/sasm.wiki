@@ -29,6 +29,13 @@ $ sasm-interpreter my-script.sasm
 
 Script files use the `.sasm` extension. This is __not__ required, however.
 
+## Data types
+SASM currently only supports these data types:
+- `Number`
+    - A 64-bit signed integer.
+- `String`
+    - Dynamically sized & allocated string of UTF-8 characters.
+
 ## Instructions
 
 ### VAR
@@ -230,6 +237,23 @@ Reads a line from the standard input. Requires an identifier as an argument, whi
 ```
 RSV text
 DMP text
+```
+
+### RNG _(random number generate)_
+Writes a random number to a variable. Requires an identifier as an argument, and optionally takes two additional arguments for specifying an _inclusive_ range. If a range is _not_ specified, [`i64::MIN`](https://doc.rust-lang.org/std/primitive.i64.html#associatedconstant.MIN) and [`i64::MAX`](https://doc.rust-lang.org/std/primitive.i64.html#associatedconstant.MAX) are used.
+
+Note that the default range is extremely wide, making the random numbers very small or large, like `8051156923534474153`. You should almost always specify a custom range.
+
+```
+VAR x
+RNG x
+DMP x
+```
+
+```
+VAR x
+RNG x,1,50
+DMP x
 ```
 
 ### DIE
