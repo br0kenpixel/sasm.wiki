@@ -39,7 +39,7 @@ VAR x
 MOV x,1
 ```
 
-### MOV
+### MOV _(move)_
 Moves a value to a variable. The first argument is the destination variable and the second argument is the value to be moved. The source value can be a variable or a literal. If the source value is a variable, it's value is copied to the destination variable.
 
 ```
@@ -59,7 +59,7 @@ MOV x,9
 MOV y,x
 ```
 
-### INC
+### INC _(increment)_
 Increments a variable by 1. If the variable is not a number (or `null`), an error is thrown.
 
 ```
@@ -69,7 +69,7 @@ MOV x,1
 INC x
 ```
 
-### DEC
+### DEC _(decrement)_
 Decrements a variable by 1. If the variable is not a number (or `null`), an error is thrown.
 
 ```
@@ -79,7 +79,7 @@ MOV x,1
 DEC x
 ```
 
-### DMP
+### DMP _(dump)_
 Prints the value of a variable to the console. It also accepts variables with no value (`null`).
 
 ```
@@ -102,7 +102,7 @@ ADD x,y
 DMP x
 ```
 
-### SUB
+### SUB _(subtract)_
 Subtracts a value from a variable. The first argument is the destination variable and the second argument is the value to be subtracted. The source value can be a variable or a literal. If the source value is a variable, its value is subtracted from the destination variable.
 
 ```
@@ -116,7 +116,7 @@ SUB x,y
 DMP x
 ```
 
-### MUL
+### MUL _(multiply)_
 Multiplies a variable by a value. The first argument is the destination variable and the second argument is the value to be multiplied. The source value can be a variable or a literal.
 
 ```
@@ -130,7 +130,7 @@ MUL x,y
 DMP x
 ```
 
-### DIV
+### DIV _(divide)_
 Divides a variable by a value. The first argument is the destination variable and the second argument is the value to be divided. The source value can be a variable or a literal.
 
 ```
@@ -144,7 +144,7 @@ DIV x,y
 DMP x
 ```
 
-### POW
+### POW _(power)_
 Raises a variable to a power. The first argument is the destination variable and the second argument is the value to be raised to. The source value can be a variable or a literal.
 
 ```
@@ -158,7 +158,7 @@ POW x,y
 DMP x
 ```
 
-### CMP
+### CMP _(compare)_
 Compares 2 values. The first argument must be a variable and the second argument can be a variable or a literal. 
 
 ```
@@ -170,7 +170,7 @@ MOV y,9
 CMP x,y
 ```
 
-### JNE
+### JNE _(jump-not-equal)_
 Jumps to the specified line offset if the last comparison was not equal. The offset must be relative to the current line. If the offset is negative, it jumps backward. If the offset is positive, it jumps forward.
 
 ```
@@ -187,7 +187,7 @@ DIE
 DMP "They are not equal"
 ```
 
-### JEQ
+### JEQ _(jump-if-equal)_
 Jumps to the specified line offset if the last comparison was equal. The offset must be relative to the current line. If the offset is negative, it jumps backward. If the offset is positive, it jumps forward.
 
 ```
@@ -204,7 +204,7 @@ DIE
 DMP "They are equal"
 ```
 
-### JMP
+### JMP _(jump)_
 Jumps to the specified line offset. The offset must be relative to the current line. If the offset is negative, it jumps backward. If the offset is positive, it jumps forward.
 
 ```
@@ -216,7 +216,7 @@ DMP 4
 ```
 This will print `1`, `2`, `4`.
 
-### RNV
+### RNV _(read numeric value)_
 Reads a number from the standard input. Requires an identifier as an argument, which defines where the value should be stored. The specified variable does not need to exist, it'll be created if necessary.
 
 ```
@@ -224,7 +224,7 @@ RNV num
 DMP num
 ```
 
-### RSV
+### RSV _(read string value)_
 Reads a line from the standard input. Requires an identifier as an argument, which defines where the value should be stored. The specified variable does not need to exist, it'll be created if necessary.
 
 ```
