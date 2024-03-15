@@ -36,6 +36,11 @@ SASM currently only supports these data types:
 - `String`
     - Dynamically sized & allocated string of UTF-8 characters.
 
+## Variables
+Variables are partially statically typed. When a variable is created using the `VAR` instruction, it's value is `null` and type is undefined. Once a value is moved into a newly-created variable, it's type is also set to the type of the value which was moved into it.
+
+Once a variable's type is set, it _cannot_ be changed later. For example, when a `Number` is moved into a variable, it's type becomes `Number`, and you cannot move any other type of data into it.
+
 ## Instructions
 
 ### VAR
