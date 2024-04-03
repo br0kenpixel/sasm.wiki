@@ -261,6 +261,37 @@ RNG x,1,50
 DMP x
 ```
 
+### PSH (Push)
+Pushes a string into a string. In other words, it joins two strings. Requires an identifier as an argument, and a string expression.
+
+```
+VAR x
+MOV x,"Hello, world"
+PSH x,"! :)"
+DMP x
+```
+
+### POP
+Pops the last character from a string. Requires an identifier as an argument, and optionally another identifier in which the popped character will be stored.
+
+```
+VAR x
+MOV x,"Welcome!"
+
+POP x
+DMP x
+```
+
+```
+VAR x
+VAR popped
+MOV x,"Welcome!"
+
+POP x,popped
+DMP x
+DMP popped
+```
+
 ### DIE
 Exits the program with a status code. If no status code is provided, it defaults to 0.
 
